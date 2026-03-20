@@ -1,0 +1,102 @@
+:root {
+  --primary-color: #8B0000; /* Seu vermelho escuro */
+  --bg-body: #b03a2e; /* Vermelho médio para o fundo */
+  --white: #fff;
+  --transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-body);
+}
+
+.search-box {
+  position: relative;
+  height: 60px;
+  width: 60px; /* Largura inicial (apenas o círculo do ícone) */
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+  transition: var(--transition);
+}
+
+/* Quando a classe 'active' for adicionada via JS */
+.search-box.active {
+  width: 350px;
+  border-radius: 30px;
+}
+
+.search-box input {
+  height: 100%;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 30px;
+  padding: 0 60px 0 20px;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.search-box.active input {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 60px;
+  width: 60px;
+  background: var(--white);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 60px;
+  font-size: 22px;
+  color: var(--primary-color);
+  cursor: pointer;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.search-box.active .search-icon {
+  background: var(--primary-color);
+  color: var(--white);
+  transform: rotate(360deg);
+}
+
+.search-box .cancel-icon {
+  position: absolute;
+  right: -40px; /* Escondido inicialmente */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 25px;
+  color: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-box.active .cancel-icon {
+  right: -50px;
+}
+
+/* Responsividade */
+@media (max-width: 450px) {
+  .search-box.active {
+    width: 280px;
+  }
+}
